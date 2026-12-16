@@ -13,5 +13,5 @@ Open this folder in Android Studio and run **Build → Build App Bundle(s) / APK
 ## Where things are
 
 - `app/src/main/assets/index.html` — the whole board (HTML, CSS and JavaScript)
-- `app/src/main/assets/img/` — card art (`c01.jpg` … `c25.jpg`), card back and field
+- `app/src/main/assets/img/` — card art (`c01.webp` … `c25.webp` full size, `t01.webp` … `t25.webp` light copies), card back and field
 - `app/src/main/java/com/anas/neonduel/MainActivity.java` — the WebView that shows the board

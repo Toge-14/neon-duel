@@ -112,8 +112,8 @@ N('Cosmo Queen','m','Spellcaster · ATK 2900 / DEF 2450'),N('Magician of Faith',
 N('Gold Sarcophagus','s','Spell'),N('Rebellion','s','Spell'),N('Paralyzing Potion','s','Spell'),
 N('Metal Reflect Slime','t','Trap'),N('Mirror Wall','t','Trap'),N('Nightmare Wheel','t','Trap'),N('Anti-Magic Arrows','s','Spell'),
 N('Egyptian God Slime','f','Aqua / Fusion · ATK 3000 / DEF 3000')];
-const FUS=24,img=id=>`img/c${String(id+1).padStart(2,'0')}.jpg`,BACK='img/back.jpg';
-C.forEach((c,i)=>{new Image().src=img(i)});
+const FUS=24,img=id=>`img/c${String(id+1).padStart(2,'0')}.webp`,thumb=id=>`img/t${String(id+1).padStart(2,'0')}.webp`,BACK='img/back.jpg';
+C.forEach((c,i)=>{new Image().src=thumb(i)});
 /* hotspot boxes on the 1600×900 field art */
 const P=(x,y,w,h)=>`left:${x/16}%;top:${y/9}%;width:${w/16}%;height:${h/9}%`;
 const ZB=[[363,250,272,244],[658,250,268,244],[949,250,279,244],[361,518,279,255],[665,518,271,255],[962,518,278,255],[25,515,290,255]];
@@ -142,11 +142,11 @@ ${ZB.map((b,i)=>`<button class="hs ${i==6?'fus':'zone'}" data-z="${i}" style="${
 
 function render(){
  document.querySelectorAll('[data-z]').forEach(el=>{const z=+el.dataset.z,f=field[z];
-  el.innerHTML=f?`<div class="cd ${f.h?'h':''}" ${bg(f.up?img(f.id):BACK)}></div>`:'';
+  el.innerHTML=f?`<div class="cd ${f.h?'h':''}" ${bg(f.up?thumb(f.id):BACK)}></div>`:'';
   el.classList.toggle('open',!!pick&&!f&&(z<6||C[pick.id].t=='f'))});
- $('hand').innerHTML=hand.length?hand.map((id,i)=>`<button data-h="${i}" ${bg(hidden?BACK:img(id))} aria-label="${hidden?'Hidden card':C[id].n}"></button>`).join(''):'<span class="empty">Tap the DECK orb to draw a card</span>';
+ $('hand').innerHTML=hand.length?hand.map((id,i)=>`<button data-h="${i}" ${bg(hidden?BACK:thumb(id))} aria-label="${hidden?'Hidden card':C[id].n}"></button>`).join(''):'<span class="empty">Tap the DECK orb to draw a card</span>';
  $('handN').textContent=hand.length;$('deckN').textContent=deck.length;
- $('gy').innerHTML=gy.length?`<div class="pile" ${bg(img(gy[gy.length-1]))}></div><span class="badge num">${gy.length}</span>`:'';
+ $('gy').innerHTML=gy.length?`<div class="pile" ${bg(thumb(gy[gy.length-1]))}></div><span class="badge num">${gy.length}</span>`:'';
  $('extra').innerHTML=extra.length?`<div class="pile" ${bg(BACK)}></div><span class="badge num">${extra.length}</span>`:'';
  $('banN').textContent=ban.length;$('cntN').textContent=cnt;$('lpN').textContent='LP '+lp;
  $('hide').textContent=hidden?'Show hand':'Hide hand';$('hide').classList.toggle('on',hidden);
@@ -199,7 +199,7 @@ function extraMenu(){if(!extra.length){toast('No fusion card waiting');return}co
 
 const NAMES={deck:'Deck',gy:'Graveyard',ban:'Banished'};
 function list(src){const a=pile(src).slice();if(src=='deck')a.sort((x,y)=>C[x].n.localeCompare(C[y].n));
- open(`${NAMES[src]} · ${a.length}`,`<div class="list">${a.length?a.map(id=>`<button data-l="${id}" ${bg(img(id))} aria-label="${C[id].n}"></button>`).join(''):'<span class="none">No cards here.</span>'}</div>`,[]);listSrc=src}
+ open(`${NAMES[src]} · ${a.length}`,`<div class="list">${a.length?a.map(id=>`<button data-l="${id}" ${bg(thumb(id))} aria-label="${C[id].n}"></button>`).join(''):'<span class="none">No cards here.</span>'}</div>`,[]);listSrc=src}
 function itemMenu(src,id){const back=()=>list(src),f=C[id].t=='f';
  const a=src=='deck'?[
   ['Add to hand',done(()=>move('deck',id,'hand'))],
