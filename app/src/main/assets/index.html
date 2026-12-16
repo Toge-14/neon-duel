@@ -75,13 +75,20 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .veil.open{display:flex}
 .sheet{width:min(620px,100%);max-height:88dvh;overflow:auto;background:#0d0306;border:1px solid var(--red);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 0 30px #ff1f3d66;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 10px;font-size:20px;text-shadow:0 0 8px var(--red)}
-.prev{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;margin-bottom:12px;align-items:start}
-.prev img{width:100%;border-radius:8px;box-shadow:0 0 14px #ff1f3d88}
-.prev .tg{font-family:Orbitron;font-size:12px;color:var(--hot);margin-bottom:6px}
-.prev p{margin:0;font-size:14px;opacity:.85}
-@media(max-width:480px){.prev{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
-.acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-@media (orientation:landscape) and (max-height:620px){.sheet{max-height:96dvh;padding:10px 14px}.sheet h3{font-size:16px;margin-bottom:6px}.prev{grid-template-columns:auto minmax(0,1fr)}.prev img{height:min(42dvh,240px);width:auto}.acts .btn{min-height:40px}}
+.sheet.has-pic{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:start}
+.pic{display:block;border-radius:8px}.pic img{display:block;width:100%;border-radius:8px;box-shadow:0 0 14px #ff1f3d88}
+.info{margin-bottom:12px}.info .tg{font-family:Orbitron;font-size:12px;color:var(--hot);margin-bottom:6px}.info p{margin:0 0 6px;font-size:14px;opacity:.85}.info .st{opacity:.7}
+.acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.zoom{position:fixed;inset:0;z-index:40;background:#000;display:none;place-items:center;cursor:zoom-out}
+.zoom.on{display:grid}.zoom img{height:100dvh;width:auto;max-width:100vw;object-fit:contain}
+@media (orientation:landscape) and (max-height:620px){
+ .veil{align-items:center}
+ .sheet{width:min(980px,96vw);max-height:96dvh;border-radius:14px;border-bottom:1px solid var(--red);padding:10px 14px}
+ .sheet.has-pic{grid-template-columns:auto minmax(0,1fr);gap:16px}
+ .pic img{height:calc(96dvh - 22px);width:auto}
+ .sheet h3{font-size:17px;margin-bottom:4px}.info{margin-bottom:8px}
+ .acts{grid-template-columns:1fr 1fr;gap:6px}.acts .btn{min-height:42px;padding:4px 8px}
+}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:12px}
 .list button{aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 6px #ff1f3d88}
 .list .none{grid-column:1/-1;opacity:.6}
@@ -93,6 +100,7 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 <div class="pickbar" id="pickbar"><span id="pickT">Tap a glowing zone</span><button class="btn" id="cancel">Cancel</button></div>
 <div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div class="zoom" id="zoom" role="dialog" aria-label="Card zoom"></div>
 
 <script>
 {
@@ -108,7 +116,7 @@ const FUS=24,img=id=>`img/c${String(id+1).padStart(2,'0')}.jpg`,BACK='img/back.j
 C.forEach((c,i)=>{new Image().src=img(i)});
 /* hotspot boxes on the 1600×900 field art */
 const P=(x,y,w,h)=>`left:${x/16}%;top:${y/9}%;width:${w/16}%;height:${h/9}%`;
-const ZB=[[390,228,250,245],[665,228,250,245],[942,228,255,245],[375,498,265,275],[668,498,262,275],[962,498,262,275],[50,495,265,275]];
+const ZB=[[363,250,272,244],[658,250,268,244],[949,250,279,244],[361,518,279,255],[665,518,271,255],[962,518,278,255],[25,515,290,255]];
 let deck,extra,hand,field,gy,ban,cnt,lp,hidden=false,pick=null,acts=[],listSrc=null;
 const $=id=>document.getElementById(id);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -118,18 +126,18 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 const bg=u=>`style="background-image:url(${u})"`;
 
 $('board').innerHTML=`
-<button class="hs" id="ban" style="${P(100,20,190,145)}" aria-label="Banished cards"></button>
-<div class="cover num" style="${P(148,20,100,100)};font-size:4.2cqw" id="banN">0</div>
-<button class="hs" id="cnt" style="${P(345,20,175,150)}" aria-label="Counter"></button>
-<div class="cover num" style="${P(376,18,110,110)};font-size:4.2cqw" id="cntN">0</div>
-<button class="hs" id="lpm" style="${P(548,52,76,80)}" aria-label="Subtract 50 LP"></button>
-<div class="lpv num" style="${P(655,55,300,75)}" id="lpN">LP 4000</div>
-<button class="hs" id="lpp" style="${P(990,52,82,80)}" aria-label="Add 50 LP"></button>
-<button class="hs" id="coin" style="${P(1110,25,165,155)}" aria-label="Flip coin"><span class="res" id="coinR" style="bottom:4%"></span></button>
-<button class="hs" id="dice" style="${P(1325,25,185,155)}" aria-label="Roll dice"><span class="res" id="diceR" style="bottom:4%"></span></button>
-<button class="hs" id="extra" style="${P(108,222,245,250)}" aria-label="Fusion cards"></button>
-<button class="hs" id="gy" style="${P(1252,222,245,250)}" aria-label="Graveyard"></button>
-<button class="hs" id="deck" style="${P(1275,495,285,280)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>
+<button class="hs" id="ban" style="${P(32,30,220,155)}" aria-label="Banished cards"></button>
+<div class="cover num" style="${P(85,30,118,107)};font-size:4.2cqw" id="banN">0</div>
+<button class="hs" id="cnt" style="${P(302,30,198,160)}" aria-label="Counter"></button>
+<div class="cover num" style="${P(336,27,126,118)};font-size:4.2cqw" id="cntN">0</div>
+<button class="hs" id="lpm" style="${P(527,64,85,85)}" aria-label="Subtract 50 LP"></button>
+<div class="lpv num" style="${P(650,72,318,70)}" id="lpN">LP 4000</div>
+<button class="hs" id="lpp" style="${P(1009,64,93,85)}" aria-label="Add 50 LP"></button>
+<button class="hs" id="coin" style="${P(1137,35,190,165)}" aria-label="Flip coin"><span class="res" id="coinR" style="bottom:4%"></span></button>
+<button class="hs" id="dice" style="${P(1369,35,216,165)}" aria-label="Roll dice"><span class="res" id="diceR" style="bottom:4%"></span></button>
+<button class="hs" id="extra" style="${P(60,243,277,249)}" aria-label="Fusion cards"></button>
+<button class="hs" id="gy" style="${P(1271,243,279,249)}" aria-label="Graveyard"></button>
+<button class="hs" id="deck" style="${P(1275,515,313,259)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>
 ${ZB.map((b,i)=>`<button class="hs ${i==6?'fus':'zone'}" data-z="${i}" style="${P(...b)}" aria-label="${i==6?'Fusion slot':'Zone '+(i+1)}"></button>`).join('')}`;
 
 function render(){
@@ -145,11 +153,14 @@ function render(){
 }
 function newGame(){deck=shuf(C.map((c,i)=>i).filter(i=>C[i].t!='f'));extra=[];hand=[];field=Array(7).fill(null);field[6]={id:FUS,up:false,h:false};gy=[];ban=[];cnt=0;lp=4000;$('coinR').textContent='';$('diceR').textContent='';cancelPick();render()}
 
-function open(title,body,a){acts=a;$('sheet').innerHTML=`<h3>${title}</h3>${body}<div class="acts">${a.map((x,i)=>`<button class="btn" data-a="${i}">${x[0]}</button>`).join('')}<button class="btn ghost" data-a="x">Close</button></div>`;$('veil').classList.add('open')}
+function open(title,body,a){acts=a;const pic=curPic;curPic=null;const sh=$('sheet');sh.classList.toggle('has-pic',!!pic);
+ sh.innerHTML=(pic?`<button class="pic" data-zoom="${pic}" aria-label="Zoom card"><img src="${pic}" alt=""></button>`:'')+`<div class="side"><h3>${title}</h3><div class="info">${body}</div><div class="acts">${a.map((x,i)=>`<button class="btn" data-a="${i}">${x[0]}</button>`).join('')}<button class="btn ghost" data-a="x">Close</button></div></div>`;$('veil').classList.add('open');sh.scrollTop=0}
+function zoom(src){$('zoom').innerHTML=`<img src="${src}" alt="">`;$('zoom').classList.add('on')}
 function close(){$('veil').classList.remove('open');listSrc=null}
 const TN={m:'Monster',s:'Spell',t:'Trap',f:'Fusion'};
-function prev(id,hide){if(hide)return `<div class="prev"><img src="${BACK}" alt=""><div><div class="tg">Hidden</div><p>Your hand is hidden. Tap Show hand to see the card.</p></div></div>`;
- const c=C[id];return `<div class="prev"><img src="${img(id)}" alt="${c.n}"><div><div class="tg">${TN[c.t]}</div>${c.s!=TN[c.t]?`<p>${c.s}</p>`:''}</div></div>`}
+let curPic=null;
+function prev(id,hide){curPic=hide?BACK:img(id);if(hide)return `<div class="tg">Hidden</div><p>Your hand is hidden. Tap Show hand to see the card.</p>`;
+ const c=C[id];return `<div class="tg">${TN[c.t]}</div>${c.s!=TN[c.t]?`<p>${c.s}</p>`:''}`}
 
 function startPick(src,id,up,h){const ok=field.some((f,z)=>!f&&(z<6||C[id].t=='f'));if(!ok){toast('No free zone');return}pick={src,id,up,h};close();document.body.classList.add('picking');render()}
 function cancelPick(){if(pick&&pick.from!==undefined&&!field[pick.from])field[pick.from]={id:pick.id,up:pick.up,h:pick.h};pick=null;document.body.classList.remove('picking');if(field)render()}
@@ -168,7 +179,7 @@ function handMenu(i){const id=hand[i];open(hidden?'Hidden card':C[id].n,prev(id,
  ['Banish',done(()=>move('hand',id,'ban'))]])}
 
 function fieldMenu(z){const f=field[z],id=f.id,clr=()=>field[z]=null;
- open(`${z==6?'Fusion slot':'Zone '+(z+1)} · ${C[id].n}`,prev(id)+`<p style="margin:0 0 10px;opacity:.75;font-size:14px">${f.up?'Face-up':'Face-down'}, ${f.h?'horizontal':'vertical'}</p>`,[
+ open(`${z==6?'Fusion slot':'Zone '+(z+1)} · ${C[id].n}`,prev(id)+`<p class="st">${f.up?'Face-up':'Face-down'}, ${f.h?'horizontal':'vertical'}</p>`,[
  [f.h?'Switch to vertical':'Switch to horizontal',done(()=>f.h=!f.h)],
  [f.up?'Flip face-down':'Flip face-up',done(()=>f.up=!f.up)],
  ...(C[id].t=='f'?[]:[['Return to hand',done(()=>{clr();hand.push(id)})]]),
@@ -201,7 +212,8 @@ function itemMenu(src,id){const back=()=>list(src),f=C[id].t=='f';
 function bump(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function setLp(d){lp=Math.max(0,lp+d);render()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+document.addEventListener('click',e=>{if(e.target.closest('#zoom')){$('zoom').classList.remove('on');return}const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.zoom){zoom(t.dataset.zoom);return}
  if(t.dataset.z!==undefined){const z=+t.dataset.z;
   if(pick){if(field[z]){toast('That zone is taken');return}if(z==6&&C[pick.id].t!='f'){toast('Only fusion cards go in the fusion slot');return}
    if(pick.src)take(pick.src,pick.id);field[z]={id:pick.id,up:pick.up,h:pick.h};pick.from=undefined;cancelPick()}
@@ -227,8 +239,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   case 'reset':open('Start a new duel?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>',[['Start new duel',()=>{close();newGame();toast('New duel: deck shuffled')}]]);break;
  }});
 $('veil').addEventListener('click',e=>{if(e.target.id=='veil')close()});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){close();cancelPick()}});
-window.__back=()=>{if($('veil').classList.contains('open')){close();return true}if(pick){cancelPick();return true}return false};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else{close();cancelPick()}}});
+window.__back=()=>{if($('zoom').classList.contains('on')){$('zoom').classList.remove('on');return true}if($('veil').classList.contains('open')){close();return true}if(pick){cancelPick();return true}return false};
 newGame();
 }
 </script>
