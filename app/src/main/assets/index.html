@@ -51,6 +51,14 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .hand>button{flex:none;width:clamp(84px,22vw,120px);aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 8px #ff1f3d88;scroll-snap-align:start;transition:transform .15s}
 .hand>button:active{transform:translateY(-6px)}
 .hand .empty{opacity:.5;align-self:center;padding-left:6px}
+@media (orientation:landscape) and (max-height:620px){
+ .app{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;max-width:none;padding:6px;gap:6px 8px;align-items:start}
+ .board{grid-row:1/3;width:min(calc(100vw - 190px),calc((100dvh - 12px)*16/9));border-radius:8px}
+ .bar{gap:5px}.bar h2{flex:1 0 100%;margin:0;font-size:13px}
+ .bar .btn{flex:1 1 calc(50% - 5px);min-height:38px;padding:4px 6px;font-size:13px}
+ .hand{flex-wrap:wrap;align-content:flex-start;overflow-x:hidden;overflow-y:auto;height:100%;min-height:0;padding:6px 2px;gap:6px;border:0}
+ .hand>button{width:calc(50% - 3px)}
+}
 </style>
 <section class="bar">
   <h2>Hand · <span id="handN">0</span></h2>
@@ -73,6 +81,7 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .prev p{margin:0;font-size:14px;opacity:.85}
 @media(max-width:480px){.prev{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
 .acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media (orientation:landscape) and (max-height:620px){.sheet{max-height:96dvh;padding:10px 14px}.sheet h3{font-size:16px;margin-bottom:6px}.prev{grid-template-columns:auto minmax(0,1fr)}.prev img{height:min(42dvh,240px);width:auto}.acts .btn{min-height:40px}}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:12px}
 .list button{aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 6px #ff1f3d88}
 .list .none{grid-column:1/-1;opacity:.6}
@@ -134,7 +143,7 @@ function render(){
  $('banN').textContent=ban.length;$('cntN').textContent=cnt;$('lpN').textContent='LP '+lp;
  $('hide').textContent=hidden?'Show hand':'Hide hand';$('hide').classList.toggle('on',hidden);
 }
-function newGame(){deck=shuf(C.map((c,i)=>i).filter(i=>C[i].t!='f'));extra=[FUS];hand=[];field=Array(7).fill(null);gy=[];ban=[];cnt=0;lp=4000;$('coinR').textContent='';$('diceR').textContent='';cancelPick();render()}
+function newGame(){deck=shuf(C.map((c,i)=>i).filter(i=>C[i].t!='f'));extra=[];hand=[];field=Array(7).fill(null);field[6]={id:FUS,up:false,h:false};gy=[];ban=[];cnt=0;lp=4000;$('coinR').textContent='';$('diceR').textContent='';cancelPick();render()}
 
 function open(title,body,a){acts=a;$('sheet').innerHTML=`<h3>${title}</h3>${body}<div class="acts">${a.map((x,i)=>`<button class="btn" data-a="${i}">${x[0]}</button>`).join('')}<button class="btn ghost" data-a="x">Close</button></div>`;$('veil').classList.add('open')}
 function close(){$('veil').classList.remove('open');listSrc=null}
@@ -143,9 +152,10 @@ function prev(id,hide){if(hide)return `<div class="prev"><img src="${BACK}" alt=
  const c=C[id];return `<div class="prev"><img src="${img(id)}" alt="${c.n}"><div><div class="tg">${TN[c.t]}</div>${c.s!=TN[c.t]?`<p>${c.s}</p>`:''}</div></div>`}
 
 function startPick(src,id,up,h){const ok=field.some((f,z)=>!f&&(z<6||C[id].t=='f'));if(!ok){toast('No free zone');return}pick={src,id,up,h};close();document.body.classList.add('picking');render()}
-function cancelPick(){pick=null;document.body.classList.remove('picking');if(field)render()}
+function cancelPick(){if(pick&&pick.from!==undefined&&!field[pick.from])field[pick.from]={id:pick.id,up:pick.up,h:pick.h};pick=null;document.body.classList.remove('picking');if(field)render()}
 function home(id){return C[id].t=='f'?extra:deck}
-function toDeck(src,id){take(src,id);if(C[id].t=='f'){extra.push(id);toast('Returned to the fusion zone')}else{deck.push(id);shuf(deck);toast('Returned to deck and shuffled')}}
+function fusHome(id){if(!field[6])field[6]={id,up:false,h:false};else extra.push(id)}
+function toDeck(src,id){take(src,id);if(C[id].t=='f'){fusHome(id);toast('Returned to the fusion slot')}else{deck.push(id);shuf(deck);toast('Returned to deck and shuffled')}}
 function move(src,id,dest){take(src,id);pile(dest).push(id)}
 const done=f=>()=>{f();close();render()};
 
@@ -164,7 +174,8 @@ function fieldMenu(z){const f=field[z],id=f.id,clr=()=>field[z]=null;
  ...(C[id].t=='f'?[]:[['Return to hand',done(()=>{clr();hand.push(id)})]]),
  ['Send to Graveyard',done(()=>{clr();gy.push(id)})],
  ['Banish',done(()=>{clr();ban.push(id)})],
- [C[id].t=='f'?'Return to fusion zone':'Return to deck',done(()=>{clr();home(id).push(id);if(C[id].t!='f'){shuf(deck);toast('Returned to deck and shuffled')}})]])}
+ ...(z==6&&C[id].t=='f'?[]:[[C[id].t=='f'?'Return to fusion slot':'Return to deck',done(()=>{clr();if(C[id].t=='f')fusHome(id);else{deck.push(id);shuf(deck);toast('Returned to deck and shuffled')}})]]),
+ ['Move to another zone',()=>{clr();pick={src:null,id,up:f.up,h:f.h,from:z};close();document.body.classList.add('picking');render()}]])}
 
 function extraMenu(){if(!extra.length){toast('No fusion card waiting');return}const id=extra[0];
  open('Fusion zone · '+C[id].n,prev(id),[
@@ -184,7 +195,7 @@ function itemMenu(src,id){const back=()=>list(src),f=C[id].t=='f';
   ['Summon to field',()=>startPick('deck',id,true,false)]]:[
   ...(f?[]:[['Add to hand',done(()=>move(src,id,'hand'))]]),
   ['Add to field (face-up)',()=>startPick(src,id,true,false)],
-  [f?'Return to fusion zone':'Add to deck',done(()=>toDeck(src,id))]];
+  [f?'Return to fusion slot':'Add to deck',done(()=>toDeck(src,id))]];
  a.push(['Back to list',back]);open(C[id].n,prev(id),a)}
 
 function bump(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
@@ -193,7 +204,7 @@ function setLp(d){lp=Math.max(0,lp+d);render()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.z!==undefined){const z=+t.dataset.z;
   if(pick){if(field[z]){toast('That zone is taken');return}if(z==6&&C[pick.id].t!='f'){toast('Only fusion cards go in the fusion slot');return}
-   take(pick.src,pick.id);field[z]={id:pick.id,up:pick.up,h:pick.h};cancelPick()}
+   if(pick.src)take(pick.src,pick.id);field[z]={id:pick.id,up:pick.up,h:pick.h};pick.from=undefined;cancelPick()}
   else if(field[z])fieldMenu(z);return}
  if(t.dataset.h!==undefined){if(!pick)handMenu(+t.dataset.h);return}
  if(t.dataset.l!==undefined){itemMenu(listSrc,+t.dataset.l);return}
@@ -213,7 +224,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   case 'dice':{const v=1+Math.random()*6|0;bump(t,'roll');setTimeout(()=>$('diceR').textContent='Rolled '+v,280);break}
   case 'coin':{const h=Math.random()<.5;bump(t,'flip');setTimeout(()=>$('coinR').textContent=h?'Heads':'Tails',320);break}
   case 'cancel':cancelPick();break;
-  case 'reset':open('Start a new duel?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion zone, LP returns to 4000 and the counter to 0.</p>',[['Start new duel',()=>{close();newGame();toast('New duel: deck shuffled')}]]);break;
+  case 'reset':open('Start a new duel?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>',[['Start new duel',()=>{close();newGame();toast('New duel: deck shuffled')}]]);break;
  }});
 $('veil').addEventListener('click',e=>{if(e.target.id=='veil')close()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){close();cancelPick()}});
