@@ -65,7 +65,7 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
   <button class="btn" id="hide">Hide hand</button>
   <button class="btn" id="shuffle">Shuffle</button>
   <button class="btn" id="search">Search</button>
-  <button class="btn ghost" id="reset">New duel</button>
+  <button class="btn" id="reset">↻ Reset game</button>
 </section>
 <div class="hand" id="hand"></div>
 </div>
@@ -237,7 +237,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#zoom')){unzoom();ret
   case 'dice':{const v=1+Math.random()*6|0;bump(t,'roll');setTimeout(()=>$('diceR').textContent='Rolled '+v,280);break}
   case 'coin':{const h=Math.random()<.5;bump(t,'flip');setTimeout(()=>$('coinR').textContent=h?'Heads':'Tails',320);break}
   case 'cancel':cancelPick();break;
-  case 'reset':open('Start a new duel?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>',[['Start new duel',()=>{close();newGame();toast('New duel: deck shuffled')}]]);break;
+  case 'reset':open('Reset the game?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>',[['Reset game',()=>{close();newGame();toast('Game reset: deck shuffled')}]]);break;
  }});
 $('veil').addEventListener('click',e=>{if(e.target.id=='veil')close()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('zoom').classList.contains('on'))unzoom();else{close();cancelPick()}}});
