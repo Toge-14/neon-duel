@@ -124,7 +124,7 @@ body.x .xhide{display:none!important}
 </style>
 <div class="menu on" id="menu"><h1>CHOOSE YOUR DECK</h1><div class="tiles">
  <button class="tile a" data-deck="a"><div class="cv" style="background-image:url(img/back.jpg)"></div><div><b>Mr A</b><small>24 cards + fusion<br>Neon red board</small></div></button>
- <button class="tile x" data-deck="x"><div class="cv" style="background-image:url(img/back-x.webp)"></div><div><b>Mr X</b><small>23 cards + fusion<br>Ascended gold board</small></div></button>
+ <button class="tile x" data-deck="x"><div class="cv" style="background-image:url(img/back-x.webp)"></div><div><b>Mr X</b><small>24 cards + fusion<br>Ascended gold board</small></div></button>
 </div><p>Tap a deck to start a duel</p></div>
 <div class="pickbar" id="pickbar"><span id="pickT">Tap a glowing zone</span><button class="btn" id="cancel">Cancel</button></div>
 <div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
@@ -147,7 +147,7 @@ N('Divine Axe Swing','s','Quick-Play Spell'),N('Divine Axe Shinbatsu','s','Equip
 N('Ascended Party','t','Trap'),N('Call of the Ascended','t','Trap'),N('Shackled in Heaven','t','Trap'),N('Failed to Ascend','t','Trap'),
 N('Divine Descend','s','Spell'),N('Divine Punishment','t','Trap'),N('Divine Manipulation','s','Quick-Play Spell'),N('Ascending Force','t','Trap'),
 N('Ascended Zoa','m','Fiend · ATK 2600 / DEF 1900'),N('Ascended Penguin','m','Aqua · ATK 750 / DEF 500'),N('Swords of Blasting Light','s','Spell'),N('Ascended Elf','m','Spellcaster · ATK 800 / DEF 2000'),
-N('Ascended Slifer the Sky Dragon','m','Divine-Beast · ATK X000 / DEF X000'),N('Answered Prayers','s','Spell'),
+N('Ascended Slifer the Sky Dragon','m','Divine-Beast · ATK X000 / DEF X000'),N('Answered Prayers','s','Spell'),N('Ascended Neko','m','Beast-Warrior · ATK 1900 / DEF 2000'),
 N('Ascended Mystical Sand','f','Rock / Fusion · ATK 2100 / DEF 1700')];
 const pad=id=>String(id+1).padStart(2,'0');
 const P=(x,y,w,h)=>`left:${x/16}%;top:${y/9}%;width:${w/16}%;height:${h/9}%`;
@@ -169,7 +169,7 @@ const DECKS={
 <button class="hs" id="extra" style="${P(60,243,277,249)}" aria-label="Fusion cards"></button>
 <button class="hs" id="gy" style="${P(1271,243,279,249)}" aria-label="Graveyard"></button>
 <button class="hs" id="deck" style="${P(1275,515,313,259)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>`},
- x:{cards:CX,fus:23,img:id=>`img/x${pad(id)}.webp`,thumb:id=>`img/xt${pad(id)}.webp`,back:'img/back-x.webp',field:'img/field-x.webp',zb:ZX,
+ x:{cards:CX,fus:24,img:id=>`img/x${pad(id)}.webp`,thumb:id=>`img/xt${pad(id)}.webp`,back:'img/back-x.webp',field:'img/field-x.webp',zb:ZX,
   html:()=>`
 <button class="hs" id="ban" style="${Q(105,0,190,190)}" aria-label="Banished cards"></button>
 <div class="xv" style="${Q(150,28,100,100)};font-size:6.4cqw" id="banN">0</div>
@@ -182,7 +182,7 @@ const DECKS={
 <button class="hs" id="dice" style="${Q(1255,0,180,185)}" aria-label="Roll dice"><span class="res" id="diceR" style="bottom:4%"></span></button>
 <button class="hs" id="extra" style="${Q(80,200,240,230)}" aria-label="Fusion cards"></button>
 <button class="hs" id="gy" style="${Q(1210,215,260,230)}" aria-label="Graveyard"></button>
-<button class="hs" id="deck" style="${Q(1205,445,300,230)}" aria-label="Draw a card"><span class="badge num" id="deckN">23</span></button>
+<button class="hs" id="deck" style="${Q(1205,445,300,230)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>
 <button class="hs" id="xreset" style="${Q(95,715,210,210)}" aria-label="Reset game"></button>
 <button class="hs" id="xsearch" style="${Q(330,715,210,210)}" aria-label="Search deck"></button>
 <button class="hs" id="xshuffle" style="${Q(1245,715,210,210)}" aria-label="Shuffle deck"></button>
