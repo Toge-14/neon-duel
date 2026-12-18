@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#030203;--ink:#ffe1e5;--red:#ff1f3d;--hot:#ff6b81;--glow:0 0 6px #ff1f3d,0 0 18px #ff1f3d88}
+:root{color-scheme:dark;--bg:#030203;--ink:#ffe1e5;--red:#ff1f3d;--hot:#ff6b81;--panel:#0d0306;--top:#3a0009;--glow:0 0 6px var(--red),0 0 18px var(--a88);--a0d:#ff1f3d0d;--a14:#ff1f3d14;--a44:#ff1f3d44;--a55:#ff1f3d55;--a66:#ff1f3d66;--a88:#ff1f3d88}
+body.x{--ink:#fff1cf;--red:#ffb21f;--hot:#ffd873;--panel:#120a02;--top:#3a2600;--a0d:#ffb21f0d;--a14:#ffb21f14;--a44:#ffb21f44;--a55:#ffb21f55;--a66:#ffb21f66;--a88:#ffb21f88}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a0009,var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:15px/1.4 'Chakra Petch',system-ui,sans-serif;min-height:100dvh;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,var(--top),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:15px/1.4 'Chakra Petch',system-ui,sans-serif;min-height:100dvh;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .num{font-family:Orbitron,'Chakra Petch',sans-serif;font-weight:900}
@@ -21,39 +22,47 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 
 <style>
 .app{max-width:1180px;margin:auto;padding:10px 8px 24px;display:grid;gap:10px}
-.board{position:relative;width:100%;aspect-ratio:16/9;background:#000 url(img/field.jpg) center/100% 100% no-repeat;border-radius:10px;overflow:hidden;box-shadow:0 0 30px #ff1f3d55;container-type:inline-size}
+.board{--ar:1.7778;position:relative;width:100%;aspect-ratio:var(--ar);background:#000 center/100% 100% no-repeat;border-radius:10px;overflow:hidden;box-shadow:0 0 30px var(--a55);container-type:inline-size}
 .hs{position:absolute;display:grid;place-items:center}
 .hs:active{filter:brightness(1.3)}
-.cover{position:absolute;display:grid;place-items:center;background:radial-gradient(circle,#0a0002 55%,#0a000200 75%);color:#ff4b63;text-shadow:0 0 1cqw #ff1f3d,0 0 2.4cqw #ff1f3d;pointer-events:none}
-.lpv{position:absolute;display:grid;place-items:center;background:#070002;border-radius:2cqw;pointer-events:none;color:#ff4b63;text-shadow:0 0 1cqw #ff1f3d,0 0 2.4cqw #ff1f3d;font-size:3.6cqw;letter-spacing:.02em;white-space:nowrap}
+.cover{position:absolute;display:grid;place-items:center;background:radial-gradient(circle,#0a0002 55%,#0a000200 75%);color:#ff4b63;text-shadow:0 0 1cqw var(--red),0 0 2.4cqw var(--red);pointer-events:none}
+.lpv{position:absolute;display:grid;place-items:center;background:#070002;border-radius:2cqw;pointer-events:none;color:#ff4b63;text-shadow:0 0 1cqw var(--red),0 0 2.4cqw var(--red);font-size:3.6cqw;letter-spacing:.02em;white-space:nowrap}
 .res{position:absolute;padding:.3cqw 1cqw;border-radius:1cqw;background:#0a0002e0;border:1px solid var(--red);font-size:1.8cqw;font-weight:700;pointer-events:none;box-shadow:var(--glow);white-space:nowrap}
 .res:empty{display:none}
-.zone .cd,.fus .cd{height:92%;aspect-ratio:2/3;transition:transform .35s;border-radius:.6cqw;box-shadow:0 0 1.2cqw #ff1f3d;background:center/cover no-repeat}
+.zone .cd,.fus .cd{height:92%;aspect-ratio:2/3;transition:transform .35s;border-radius:.6cqw;box-shadow:0 0 1.2cqw var(--red);background:center/cover no-repeat}
 .cd.h{transform:rotate(90deg)}
 .picking .open{outline:.35cqw solid var(--hot);outline-offset:-.6cqw;border-radius:1.4cqw;animation:pulse .8s infinite alternate}
-@keyframes pulse{to{background:#ff1f3d44}}
-.pile{height:78%;aspect-ratio:2/3;border-radius:.5cqw;background:center/cover no-repeat;box-shadow:0 0 1.2cqw #ff1f3d}
+@keyframes pulse{to{background:var(--a44)}}
+.pile{height:78%;aspect-ratio:2/3;border-radius:.5cqw;background:center/cover no-repeat;box-shadow:0 0 1.2cqw var(--red)}
 .badge{position:absolute;right:6%;top:6%;min-width:3cqw;padding:.2cqw .7cqw;border-radius:2cqw;background:#0a0002;border:1px solid var(--red);font-size:1.7cqw;text-align:center;box-shadow:var(--glow)}
 .roll{animation:roll .5s}@keyframes roll{50%{transform:rotate(200deg) scale(.8)}}
 .flip{animation:flip .6s}@keyframes flip{50%{transform:rotateY(540deg) scale(1.2)}}
+.board.bx{--ar:1.4990;box-shadow:0 0 30px var(--a66)}
+.xv{position:absolute;display:grid;place-items:center;pointer-events:none;color:#ffeab0;font-family:'Chakra Petch',sans-serif;font-weight:700;line-height:1;white-space:nowrap;text-shadow:0 0 .5cqw #ff2a2a,0 0 1.2cqw #b0001a,0 .2cqw .3cqw #3a0008}
+.bx .zone .cd{height:86%}.bx .fus .cd{height:78%}.bx .pile{height:64%}
+.bx .hs{border-radius:12%}.bx .badge{background:#1a0003;color:#ffeab0}
+body.x .app{max-width:1180px}
+body.x .xhide{display:none!important}
 .drawn{animation:draw .3s}@keyframes draw{50%{transform:scale(.9);filter:brightness(1.8)}}
 </style>
-<div class="app">
+<div class="app" id="app" hidden>
 <main class="board" id="board" aria-label="Duel field"></main>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar h2{font-size:15px;margin:0 auto 0 4px;font-weight:600;text-shadow:0 0 8px var(--red)}
-.btn{min-height:44px;border-radius:8px;border:1px solid var(--red);padding:6px 14px;font-weight:600;box-shadow:0 0 8px #ff1f3d66;background:#ff1f3d14}
-.btn:active,.btn.on{background:#ff1f3d55}
-.btn.ghost{border-color:#ff1f3d66;box-shadow:none;font-weight:400;opacity:.85}
-.hand{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;min-height:150px;scroll-snap-type:x proximity;border-top:1px solid #ff1f3d44;border-bottom:1px solid #ff1f3d44;background:linear-gradient(#ff1f3d0d,transparent)}
-.hand>button{flex:none;width:clamp(84px,22vw,120px);aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 8px #ff1f3d88;scroll-snap-align:start;transition:transform .15s}
+.btn{min-height:44px;border-radius:8px;border:1px solid var(--red);padding:6px 14px;font-weight:600;box-shadow:0 0 8px var(--a66);background:var(--a14)}
+.btn:active,.btn.on{background:var(--a55)}
+.btn.ghost{border-color:var(--a66);box-shadow:none;font-weight:400;opacity:.85}
+.hand{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;min-height:150px;scroll-snap-type:x proximity;border-top:1px solid var(--a44);border-bottom:1px solid var(--a44);background:linear-gradient(var(--a0d),transparent)}
+.hand>button{flex:none;width:clamp(84px,22vw,120px);aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 8px var(--a88);scroll-snap-align:start;transition:transform .15s}
 .hand>button:active{transform:translateY(-6px)}
 .hand .empty{opacity:.5;align-self:center;padding-left:6px}
 @media (orientation:landscape) and (max-height:620px){
+ body.x .app{grid-template-columns:auto 96px}
+ body.x .board{width:min(calc(100vw - 112px),calc((100dvh - 12px)*var(--ar)))}
  .app{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100dvh;max-width:none;padding:6px;gap:6px 8px;align-items:start}
- .board{grid-row:1/3;width:min(calc(100vw - 190px),calc((100dvh - 12px)*16/9));border-radius:8px}
+ .board{grid-row:1/3;width:min(calc(100vw - 190px),calc((100dvh - 12px)*var(--ar)));border-radius:8px}
  .bar{gap:5px}.bar h2{flex:1 0 100%;margin:0;font-size:13px}
  .bar .btn{flex:1 1 calc(50% - 5px);min-height:38px;padding:4px 6px;font-size:13px}
  .hand{flex-wrap:wrap;align-content:flex-start;overflow-x:hidden;overflow-y:auto;height:100%;min-height:0;padding:6px 2px;gap:6px;border:0}
@@ -66,6 +75,7 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
   <button class="btn" id="shuffle">Shuffle</button>
   <button class="btn" id="search">Search</button>
   <button class="btn" id="reset">↻ Reset game</button>
+  <button class="btn ghost" id="decks">‹ Decks</button>
 </section>
 <div class="hand" id="hand"></div>
 </div>
@@ -73,10 +83,10 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 <style>
 .veil{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end;justify-content:center;z-index:20}
 .veil.open{display:flex}
-.sheet{width:min(620px,100%);max-height:88dvh;overflow:auto;background:#0d0306;border:1px solid var(--red);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 0 30px #ff1f3d66;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet{width:min(620px,100%);max-height:88dvh;overflow:auto;background:var(--panel);border:1px solid var(--red);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 0 30px var(--a66);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 10px;font-size:20px;text-shadow:0 0 8px var(--red)}
 .sheet.has-pic{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:start}
-.pic{display:block;border-radius:8px}.pic img{display:block;width:100%;border-radius:8px;box-shadow:0 0 14px #ff1f3d88}
+.pic{display:block;border-radius:8px}.pic img{display:block;width:100%;border-radius:8px;box-shadow:0 0 14px var(--a88)}
 .info{margin-bottom:12px}.info .tg{font-family:Orbitron;font-size:12px;color:var(--hot);margin-bottom:6px}.info p{margin:0 0 6px;font-size:14px;opacity:.85}.info .st{opacity:.7}
 .acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .zoom{position:fixed;inset:0;z-index:40;background:#000;display:none;place-items:center;cursor:zoom-out}
@@ -90,13 +100,32 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
  .acts{grid-template-columns:1fr 1fr;gap:6px}.acts .btn{min-height:42px;padding:4px 8px}
 }
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:12px}
-.list button{aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 6px #ff1f3d88}
+.list button{aspect-ratio:2/3;border-radius:6px;background:center/cover no-repeat;box-shadow:0 0 6px var(--a88)}
 .list .none{grid-column:1/-1;opacity:.6}
-.pickbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:none;gap:10px;align-items:center;background:#0d0306;border:1px solid var(--red);border-radius:30px;padding:6px 8px 6px 16px;box-shadow:var(--glow);white-space:nowrap}
+.pickbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:none;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--red);border-radius:30px;padding:6px 8px 6px 16px;box-shadow:var(--glow);white-space:nowrap}
 .picking .pickbar{display:flex}
-.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:#0d0306;border:1px solid var(--red);border-radius:8px;padding:8px 14px;z-index:30;transition:transform .25s;box-shadow:var(--glow)}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:var(--panel);border:1px solid var(--red);border-radius:8px;padding:8px 14px;z-index:30;transition:transform .25s;box-shadow:var(--glow)}
 .toast.on{transform:translate(-50%,0)}
 </style>
+<style>
+.menu{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:12px;background:radial-gradient(ellipse at 50% 0,#2b0008,#030203 70%)}
+.menu.on{display:flex}
+.menu h1{margin:0;font:900 clamp(18px,4vmin,34px) Orbitron,sans-serif;letter-spacing:.14em;text-shadow:0 0 12px #ff1f3d;text-align:center}
+.menu p{margin:0;opacity:.7;font-size:clamp(12px,2.4vmin,16px);text-align:center}
+.tiles{display:flex;gap:clamp(14px,4vmin,44px);align-items:stretch;justify-content:center;width:100%}
+.tile{flex:0 1 min(38vw,360px);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.4vmin;padding:1.8vmin;border-radius:14px;background:#0d0306;border:1px solid var(--tc);box-shadow:0 0 22px var(--tg);text-align:center;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .cv{aspect-ratio:2/3;height:clamp(110px,44vh,330px);width:auto;margin:0 auto;border-radius:8px;background:center/cover no-repeat;box-shadow:0 0 18px var(--tg)}
+.tile b{font:900 clamp(18px,4.4vmin,30px) Orbitron,sans-serif;color:var(--tt);text-shadow:0 0 10px var(--tc)}
+.tile small{display:block;opacity:.75;font-size:clamp(11px,2.2vmin,14px)}
+.tile.a{--tc:#ff1f3d;--tg:#ff1f3d88;--tt:#ff6b81}
+.tile.x{--tc:#ffb21f;--tg:#ffb21f88;--tt:#ffd873;background:#120a02}
+@media (orientation:portrait){.tiles{flex-direction:column;align-items:center}.tile{flex:none;width:min(84vw,340px);grid-template-columns:auto 1fr;grid-template-rows:auto;align-items:center;text-align:left}.tile .cv{height:clamp(110px,24vh,200px)}}
+</style>
+<div class="menu on" id="menu"><h1>CHOOSE YOUR DECK</h1><div class="tiles">
+ <button class="tile a" data-deck="a"><div class="cv" style="background-image:url(img/back.jpg)"></div><div><b>Mr A</b><small>24 cards + fusion<br>Neon red board</small></div></button>
+ <button class="tile x" data-deck="x"><div class="cv" style="background-image:url(img/back-x.webp)"></div><div><b>Mr X</b><small>23 cards + fusion<br>Ascended gold board</small></div></button>
+</div><p>Tap a deck to start a duel</p></div>
 <div class="pickbar" id="pickbar"><span id="pickT">Tap a glowing zone</span><button class="btn" id="cancel">Cancel</button></div>
 <div class="veil" id="veil"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -105,27 +134,29 @@ button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 <script>
 {
 const N=(n,t,s)=>({n,t,s});
-const C=[N('Mystical Elf','m','Spellcaster · ATK 800 / DEF 2000'),N('Dark Witch','m','Fairy · ATK 1800 / DEF 1700'),N('Gemini Elf','m','Spellcaster · ATK 1900 / DEF 900'),N('Nekogal #2','m','Beast-Warrior · ATK 1900 / DEF 2000'),N('Zoa','m','Fiend · ATK 2600 / DEF 1900'),
+const CA=[N('Mystical Elf','m','Spellcaster · ATK 800 / DEF 2000'),N('Dark Witch','m','Fairy · ATK 1800 / DEF 1700'),N('Gemini Elf','m','Spellcaster · ATK 1900 / DEF 900'),N('Nekogal #2','m','Beast-Warrior · ATK 1900 / DEF 2000'),N('Zoa','m','Fiend · ATK 2600 / DEF 1900'),
 N('Ancient Rules','s','Spell'),N('Monster Reborn','s','Spell'),N('Soul Exchange','s','Spell'),N('Swords of Revealing Light','s','Spell'),
 N('Mirror Force','t','Trap'),N('Call of The Haunted','t','Trap'),N('Shadow Spell','t','Trap'),
 N('Cosmo Queen','m','Spellcaster · ATK 2900 / DEF 2450'),N('Magician of Faith','m','Spellcaster · ATK 300 / DEF 400'),N('White Magical Hat','m','Spellcaster · ATK 1000 / DEF 700'),N('Penguin Soldier','m','Aqua · ATK 750 / DEF 500'),N('Slifer The Sky Dragon','m','Divine-Beast · ATK X000 / DEF X000'),
 N('Gold Sarcophagus','s','Spell'),N('Rebellion','s','Spell'),N('Paralyzing Potion','s','Spell'),
 N('Metal Reflect Slime','t','Trap'),N('Mirror Wall','t','Trap'),N('Nightmare Wheel','t','Trap'),N('Anti-Magic Arrows','s','Spell'),
 N('Egyptian God Slime','f','Aqua / Fusion · ATK 3000 / DEF 3000')];
-const FUS=24,img=id=>`img/c${String(id+1).padStart(2,'0')}.webp`,thumb=id=>`img/t${String(id+1).padStart(2,'0')}.webp`,BACK='img/back.jpg';
-C.forEach((c,i)=>{new Image().src=thumb(i)});
-/* hotspot boxes on the 1600×900 field art */
+/* ---------- Mr X deck (24 cards, last one is the fusion monster) ---------- */
+const CX=[N('Ascended Magical Hat','m','Spellcaster · ATK 1000 / DEF 700'),N('Ascended Reborn','s','Spell'),N('Offering to the Queen of Prayers','s','Spell'),N('Ascended Gemini','m','Spellcaster · ATK 1900 / DEF 900'),N('Ascended Cosmic Queen','m','Spellcaster · ATK 2900 / DEF 2450'),N('Ascended Magician of Faith','m','Spellcaster · ATK 300 / DEF 400'),
+N('Divine Axe Swing','s','Quick-Play Spell'),N('Divine Axe Shinbatsu','s','Equip Spell'),N('Ascended Witch','m','Fairy · ATK 1800 / DEF 1700'),
+N('Ascended Party','t','Trap'),N('Call of the Ascended','t','Trap'),N('Shackled in Heaven','t','Trap'),N('Failed to Ascend','t','Trap'),
+N('Divine Descend','s','Spell'),N('Divine Punishment','t','Trap'),N('Divine Manipulation','s','Quick-Play Spell'),N('Ascending Force','t','Trap'),
+N('Ascended Zoa','m','Fiend · ATK 2600 / DEF 1900'),N('Ascended Penguin','m','Aqua · ATK 750 / DEF 500'),N('Swords of Blasting Light','s','Spell'),N('Ascended Elf','m','Spellcaster · ATK 800 / DEF 2000'),
+N('Ascended Slifer the Sky Dragon','m','Divine-Beast · ATK X000 / DEF X000'),N('Answered Prayers','s','Spell'),
+N('Ascended Mystical Sand','f','Rock / Fusion · ATK 2100 / DEF 1700')];
+const pad=id=>String(id+1).padStart(2,'0');
 const P=(x,y,w,h)=>`left:${x/16}%;top:${y/9}%;width:${w/16}%;height:${h/9}%`;
-const ZB=[[363,250,272,244],[658,250,268,244],[949,250,279,244],[361,518,279,255],[665,518,271,255],[962,518,278,255],[25,515,290,255]];
-let deck,extra,hand,field,gy,ban,cnt,lp,hidden=false,pick=null,acts=[],listSrc=null;
-const $=id=>document.getElementById(id);
-const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pile=s=>({hand,deck,gy,ban,extra})[s];
-const take=(s,id)=>{const a=pile(s),i=a.indexOf(id);if(i>-1)a.splice(i,1)};
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
-const bg=u=>`style="background-image:url(${u})"`;
-
-$('board').innerHTML=`
+const Q=(x,y,w,h)=>`left:${x/15.35}%;top:${y/10.24}%;width:${w/15.35}%;height:${h/10.24}%`;
+const ZA=[[363,250,272,244],[658,250,268,244],[949,250,279,244],[361,518,279,255],[665,518,271,255],[962,518,278,255],[25,515,290,255]];
+const ZX=[[380,215,225,205],[660,215,225,205],[940,215,225,205],[380,472,225,205],[660,472,225,205],[940,472,225,205],[78,450,244,240]];
+const DECKS={
+ a:{cards:CA,fus:24,img:id=>`img/c${pad(id)}.webp`,thumb:id=>`img/t${pad(id)}.webp`,back:'img/back.jpg',field:'img/field.jpg',zb:ZA,
+  html:()=>`
 <button class="hs" id="ban" style="${P(32,30,220,155)}" aria-label="Banished cards"></button>
 <div class="cover num" style="${P(85,30,118,107)};font-size:4.2cqw" id="banN">0</div>
 <button class="hs" id="cnt" style="${P(302,30,198,160)}" aria-label="Counter"></button>
@@ -137,21 +168,54 @@ $('board').innerHTML=`
 <button class="hs" id="dice" style="${P(1369,35,216,165)}" aria-label="Roll dice"><span class="res" id="diceR" style="bottom:4%"></span></button>
 <button class="hs" id="extra" style="${P(60,243,277,249)}" aria-label="Fusion cards"></button>
 <button class="hs" id="gy" style="${P(1271,243,279,249)}" aria-label="Graveyard"></button>
-<button class="hs" id="deck" style="${P(1275,515,313,259)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>
-${ZB.map((b,i)=>`<button class="hs ${i==6?'fus':'zone'}" data-z="${i}" style="${P(...b)}" aria-label="${i==6?'Fusion slot':'Zone '+(i+1)}"></button>`).join('')}`;
+<button class="hs" id="deck" style="${P(1275,515,313,259)}" aria-label="Draw a card"><span class="badge num" id="deckN">24</span></button>`},
+ x:{cards:CX,fus:23,img:id=>`img/x${pad(id)}.webp`,thumb:id=>`img/xt${pad(id)}.webp`,back:'img/back-x.webp',field:'img/field-x.webp',zb:ZX,
+  html:()=>`
+<button class="hs" id="ban" style="${Q(105,0,190,190)}" aria-label="Banished cards"></button>
+<div class="xv" style="${Q(150,28,100,100)};font-size:6.4cqw" id="banN">0</div>
+<button class="hs" id="cnt" style="${Q(338,0,180,185)}" aria-label="Counter"></button>
+<div class="xv" style="${Q(375,32,100,100)};font-size:6.4cqw" id="cntN">0</div>
+<button class="hs" id="lpm" style="${Q(522,40,76,90)}" aria-label="Subtract 50 LP"></button>
+<div class="xv" style="${Q(640,48,260,78)};font-size:4.9cqw" id="lpN">LP 4000</div>
+<button class="hs" id="lpp" style="${Q(932,40,76,90)}" aria-label="Add 50 LP"></button>
+<button class="hs" id="coin" style="${Q(1030,0,180,185)}" aria-label="Flip coin"><span class="res" id="coinR" style="bottom:4%"></span></button>
+<button class="hs" id="dice" style="${Q(1255,0,180,185)}" aria-label="Roll dice"><span class="res" id="diceR" style="bottom:4%"></span></button>
+<button class="hs" id="extra" style="${Q(80,200,240,230)}" aria-label="Fusion cards"></button>
+<button class="hs" id="gy" style="${Q(1210,215,260,230)}" aria-label="Graveyard"></button>
+<button class="hs" id="deck" style="${Q(1205,445,300,230)}" aria-label="Draw a card"><span class="badge num" id="deckN">23</span></button>
+<button class="hs" id="xreset" style="${Q(95,715,210,210)}" aria-label="Reset game"></button>
+<button class="hs" id="xsearch" style="${Q(330,715,210,210)}" aria-label="Search deck"></button>
+<button class="hs" id="xshuffle" style="${Q(1245,715,210,210)}" aria-label="Shuffle deck"></button>
+<button class="hs" id="xhand" style="${Q(650,690,240,250)}" aria-label="Open hand"></button>
+<div class="xv" style="${Q(700,872,140,66)};font-size:5.2cqw" id="handNx">0</div>`}};
+let D,C,FUS,img,thumb,BACK,ZB,mode='';
+let deck,extra,hand,field,gy,ban,cnt,lp,hidden=false,pick=null,acts=[],listSrc=null;
+const $=id=>document.getElementById(id);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pile=s=>({hand,deck,gy,ban,extra})[s];
+const take=(s,id)=>{const a=pile(s),i=a.indexOf(id);if(i>-1)a.splice(i,1)};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+const bg=u=>`style="background-image:url(${u})"`;
+
+function buildBoard(){const bd=$('board');bd.className='board'+(mode=='x'?' bx':'');bd.style.backgroundImage=`url(${D.field})`;
+ bd.innerHTML=D.html()+ZB.map((b,i)=>{const P2=mode=='x'?Q:P;return `<button class="hs ${i==6?'fus':'zone'}" data-z="${i}" style="${P2(...b)}" aria-label="${i==6?'Fusion slot':'Zone '+(i+1)}"></button>`}).join('')}
+function start(k){mode=k;D=DECKS[k];C=D.cards;FUS=D.fus;img=D.img;thumb=D.thumb;BACK=D.back;ZB=D.zb;
+ document.body.classList.toggle('x',k=='x');document.querySelectorAll('.bar .btn,.bar h2,#hand').forEach(el=>{if(el.id!='decks')el.classList.toggle('xhide',k=='x')});
+ C.forEach((c,i)=>{new Image().src=thumb(i)});buildBoard();$('menu').classList.remove('on');$('app').hidden=false;hidden=false;newGame()}
+function toMenu(){close();unzoom();cancelPick();$('app').hidden=true;$('menu').classList.add('on');document.body.classList.remove('x');mode=''}
 
 function render(){
  document.querySelectorAll('[data-z]').forEach(el=>{const z=+el.dataset.z,f=field[z];
   el.innerHTML=f?`<div class="cd ${f.h?'h':''}" ${bg(f.up?thumb(f.id):BACK)}></div>`:'';
   el.classList.toggle('open',!!pick&&!f&&(z<6||C[pick.id].t=='f'))});
  $('hand').innerHTML=hand.length?hand.map((id,i)=>`<button data-h="${i}" ${bg(hidden?BACK:thumb(id))} aria-label="${hidden?'Hidden card':C[id].n}"></button>`).join(''):'<span class="empty">Tap the DECK orb to draw a card</span>';
- $('handN').textContent=hand.length;$('deckN').textContent=deck.length;
+ $('handN').textContent=hand.length;if($('handNx'))$('handNx').textContent=hand.length;$('deckN').textContent=deck.length;
  $('gy').innerHTML=gy.length?`<div class="pile" ${bg(thumb(gy[gy.length-1]))}></div><span class="badge num">${gy.length}</span>`:'';
  $('extra').innerHTML=extra.length?`<div class="pile" ${bg(BACK)}></div><span class="badge num">${extra.length}</span>`:'';
  $('banN').textContent=ban.length;$('cntN').textContent=cnt;$('lpN').textContent='LP '+lp;
  $('hide').textContent=hidden?'Show hand':'Hide hand';$('hide').classList.toggle('on',hidden);
 }
-function newGame(){deck=shuf(C.map((c,i)=>i).filter(i=>C[i].t!='f'));extra=[];hand=[];field=Array(7).fill(null);field[6]={id:FUS,up:false,h:false};gy=[];ban=[];cnt=0;lp=4000;$('coinR').textContent='';$('diceR').textContent='';cancelPick();render()}
+function newGame(){if(!mode)return;deck=shuf(C.map((c,i)=>i).filter(i=>C[i].t!='f'));extra=[];hand=[];field=Array(7).fill(null);field[6]={id:FUS,up:false,h:false};gy=[];ban=[];cnt=0;lp=4000;$('coinR').textContent='';$('diceR').textContent='';cancelPick();render()}
 
 function open(title,body,a){acts=a;const pic=curPic;curPic=null;const sh=$('sheet');sh.classList.toggle('has-pic',!!pic);
  sh.innerHTML=(pic?`<button class="pic" data-zoom="${pic}" aria-label="Zoom card"><img src="${pic}" alt=""></button>`:'')+`<div class="side"><h3>${title}</h3><div class="info">${body}</div><div class="acts">${a.map((x,i)=>`<button class="btn" data-a="${i}">${x[0]}</button>`).join('')}<button class="btn ghost" data-a="x">Close</button></div></div>`;$('veil').classList.add('open');sh.scrollTop=0}
@@ -171,13 +235,15 @@ function toDeck(src,id){take(src,id);if(C[id].t=='f'){fusHome(id);toast('Returne
 function move(src,id,dest){take(src,id);pile(dest).push(id)}
 const done=f=>()=>{f();close();render()};
 
+function handList(){const body=`<div class="list">${hand.length?hand.map((id,i)=>`<button data-h="${i}" ${bg(thumb(id))} aria-label="${C[id].n}"></button>`).join(''):'<span class="none">Your hand is empty. Tap the DECK orb to draw.</span>'}</div>`;open(`Hand · ${hand.length}`,body,[])}
 function handMenu(i){const id=hand[i];open(hidden?'Hidden card':C[id].n,prev(id,hidden),[
  ['Summon (face-up)',()=>startPick('hand',id,true,false)],
  ['Set face-down, vertical',()=>startPick('hand',id,false,false)],
  ['Set face-down, horizontal',()=>startPick('hand',id,false,true)],
  ['Add back to deck',done(()=>toDeck('hand',id))],
  ['Send to Graveyard',done(()=>move('hand',id,'gy'))],
- ['Banish',done(()=>move('hand',id,'ban'))]])}
+ ['Banish',done(()=>move('hand',id,'ban'))],
+ ...(mode=='x'?[['Back to hand',handList]]:[])])}
 
 function fieldMenu(z){const f=field[z],id=f.id,clr=()=>field[z]=null;
  open(`${z==6?'Fusion slot':'Zone '+(z+1)} · ${C[id].n}`,prev(id)+`<p class="st">${f.up?'Face-up':'Face-down'}, ${f.h?'horizontal':'vertical'}</p>`,[
@@ -214,6 +280,7 @@ function bump(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.
 function setLp(d){lp=Math.max(0,lp+d);render()}
 
 document.addEventListener('click',e=>{if(e.target.closest('#zoom')){unzoom();return}const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.deck){start(t.dataset.deck);return}
  if(t.dataset.zoom){zoom(t.dataset.zoom);return}
  if(t.dataset.z!==undefined){const z=+t.dataset.z;
   if(pick){if(field[z]){toast('That zone is taken');return}if(z==6&&C[pick.id].t!='f'){toast('Only fusion cards go in the fusion slot');return}
@@ -225,8 +292,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#zoom')){unzoom();ret
  if(pick&&t.id!='cancel')return;
  switch(t.id){
   case 'deck':if(!deck.length){toast('The deck is empty');return}hand.push(deck.pop());render();bump(t,'drawn');break;
-  case 'shuffle':shuf(deck);toast('Deck shuffled');break;
-  case 'search':list('deck');break;
+  case 'shuffle':case 'xshuffle':shuf(deck);toast('Deck shuffled');break;
+  case 'xhand':handList();break;
+  case 'search':case 'xsearch':list('deck');break;
   case 'gy':list('gy');break;
   case 'ban':list('ban');break;
   case 'extra':extraMenu();break;
@@ -237,12 +305,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#zoom')){unzoom();ret
   case 'dice':{const v=1+Math.random()*6|0;bump(t,'roll');setTimeout(()=>$('diceR').textContent='Rolled '+v,280);break}
   case 'coin':{const h=Math.random()<.5;bump(t,'flip');setTimeout(()=>$('coinR').textContent=h?'Heads':'Tails',320);break}
   case 'cancel':cancelPick();break;
-  case 'reset':open('Reset the game?','<p style="margin:0 0 12px;opacity:.85">All 24 cards go back into the deck and are shuffled, Egyptian God Slime returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>',[['Reset game',()=>{close();newGame();toast('Game reset: deck shuffled')}]]);break;
+  case 'decks':open('Back to deck select?','<p style="margin:0 0 12px;opacity:.85">The current duel will be lost.</p>',[['Choose another deck',()=>{toMenu()}]]);break;
+  case 'reset':case 'xreset':open('Reset the game?',`<p style="margin:0 0 12px;opacity:.85">All ${C.length} cards go back into the deck and are shuffled, ${C[FUS].n} returns face-down to the fusion slot, LP returns to 4000 and the counter to 0.</p>`,[['Reset game',()=>{close();newGame();toast('Game reset: deck shuffled')}]]);break;
  }});
 $('veil').addEventListener('click',e=>{if(e.target.id=='veil')close()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('zoom').classList.contains('on'))unzoom();else{close();cancelPick()}}});
-window.__back=()=>{if($('zoom').classList.contains('on')){unzoom();return true}if($('veil').classList.contains('open')){close();return true}if(pick){cancelPick();return true}return false};
-newGame();
+window.__back=()=>{if($('zoom').classList.contains('on')){unzoom();return true}if($('veil').classList.contains('open')){close();return true}if(pick){cancelPick();return true}if(mode){$('decks').click();return true}return false};
 }
 </script>
 </body>
